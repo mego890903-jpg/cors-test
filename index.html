@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KlickTipp CORS Security Test</title>
+</head>
+<body>
+<h2>KlickTipp CORS Verification</h2>
+<pre id="result">Testing...</pre>
+
+<script>
+const endpoint =
+"https://www.klicktipp.com/t/sdk/init?site_id=mfwena30zzmb&snippet_id=895aa2e2-31ff-45b3-b88f-cc3426db6637&page_hostname=www.klicktipp.com&page_path=%2Fde%2F&page_location=https%3A%2F%2Fwww.klicktipp.com%2Fde%2F";
+
+fetch(endpoint, {
+  method: "GET",
+  mode: "cors",
+  credentials: "omit",
+  cache: "no-store"
+})
+.then(async response => {
+  const data = await response.json();
+
+  document.getElementById("result").textContent =
+    "BROWSER READ SUCCESS\n" +
+    "HTTP: " + response.status + "\n" +
+    "Cookie domain: " + data.cookie_domain + "\n" +
+    "FP API: " + data.fpApiKey + "\n" +
+    "Integrations: " +
+    JSON.stringify(data.integrations, null, 2) +
+    "\nJWT: hidden";
+})
+.catch(error => {
+  document.getElementById("result").textContent =
+    "BROWSER READ FAILED\n" + error;
+});
+</script>
+</body>
+</html>
